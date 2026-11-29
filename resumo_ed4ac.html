@@ -1,0 +1,560 @@
+<meta charset="utf-8">
+<title>Mapa do ED4AC</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: uma coluna de leitura (≈ 72ch) com faixas largas para diagramas e tabelas; cada seção responde a uma pergunta. */
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --line: #dfe2e8; --ink: #14171c; --ink-2: #4a505b; --muted: #7c828d;
+  --accent: #2a78d6; --accent-soft: #e6f0fc; --bad: #d9622f; --bad-soft: #fbece4;
+  --mx: #6250d6; --my: #14a06d; --mz: #c2417a; --drop: #b5b9c1;
+  --f-head: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111317; --surface: #1a1d22; --line: #2d323a; --ink: #eef0f3; --ink-2: #b9bec7; --muted: #8c929c;
+  --accent: #4b93ea; --accent-soft: #1b2a3d; --bad: #e57a4a; --bad-soft: #3a261d;
+  --mx: #9085e9; --my: #2fc28b; --mz: #e277a6; --drop: #555b65; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #111317; --surface: #1a1d22; --line: #2d323a; --ink: #eef0f3; --ink-2: #b9bec7; --muted: #8c929c;
+  --accent: #4b93ea; --accent-soft: #1b2a3d; --bad: #e57a4a; --bad-soft: #3a261d;
+  --mx: #9085e9; --my: #2fc28b; --mz: #e277a6; --drop: #555b65; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f-body); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-head); text-wrap: balance; margin: 0; letter-spacing: .005em; }
+h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 700; line-height: 1.1; }
+h2 { font-size: 24px; font-weight: 600; }
+h3 { font-size: 17px; font-weight: 600; }
+p { margin: 0; max-width: 72ch; }
+code, .mono { font-family: var(--f-mono); font-size: .88em; }
+.eyebrow { font: 600 12px/1 var(--f-body); text-transform: uppercase; letter-spacing: .09em; color: var(--accent); }
+.lead { color: var(--ink-2); font-size: 17px; }
+.muted { color: var(--muted); }
+section { display: grid; gap: 16px; margin-top: 56px; }
+.sec-head { display: grid; gap: 6px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-width: 0; }
+
+/* Topo */
+header { display: grid; gap: 14px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 6px; }
+.fact { border-top: 2px solid var(--ink); padding-top: 10px; display: grid; gap: 2px; }
+.fact b { font: 600 26px/1.1 var(--f-head); font-variant-numeric: tabular-nums; }
+.fact span { color: var(--ink-2); font-size: 13.5px; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+nav.toc a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line); }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--accent); border-color: var(--accent); }
+
+/* Fluxo */
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 6px; align-content: start; }
+.step .k { font: 700 22px/1 var(--f-head); color: var(--accent); }
+.step.base .k { color: var(--ink-2); }
+.step h3 { font-size: 15px; }
+.step p { font-size: 13px; color: var(--ink-2); }
+.step .where { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); }
+
+/* Exemplo */
+.ex { display: grid; gap: 4px; }
+.ex-row { display: grid; grid-template-columns: 210px 1fr; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.ex-row:first-child { border-top: 0; }
+.ex-row .lbl { display: grid; gap: 2px; }
+.ex-row .lbl b { font: 600 15px var(--f-head); }
+.ex-row .lbl span { font-size: 12.5px; color: var(--ink-2); }
+.ex svg { width: 100%; height: auto; display: block; overflow: visible; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--ink-2); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+/* Laboratório */
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.ctrl { display: grid; gap: 6px; }
+.ctrl .t { font: 600 13px var(--f-body); color: var(--ink-2); }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.seg button { font: 500 13px var(--f-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg button small { display: block; font-size: 11px; opacity: .8; }
+.lab-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 6px; }
+.lab-sum div { border-top: 2px solid var(--line); padding-top: 6px; display: grid; gap: 1px; }
+.lab-sum b { font: 600 20px var(--f-head); font-variant-numeric: tabular-nums; }
+.lab-sum span { font-size: 12.5px; color: var(--ink-2); }
+.lab-sum .cfg { border-top-color: var(--accent); }
+.lab-sum .cfg b { font-family: var(--f-mono); font-size: 15px; font-weight: 500; }
+#lab-tab tr { cursor: pointer; }
+#lab-tab tr.on td { background: var(--accent-soft); }
+#lab-tab tr:hover td { background: var(--bg); }
+#lab-tab td.cuts { font-family: var(--f-mono); font-size: 12.5px; }
+.cls-a { fill: var(--accent); } .cls-b { fill: var(--bad); } .cls-c { fill: var(--my); }
+
+/* Fatores */
+.factors { display: grid; gap: 14px; }
+.fac-head { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: baseline; margin-bottom: 10px; }
+.fac-head .k { font: 700 28px/1 var(--f-head); color: var(--accent); grid-row: span 2; }
+.fac-head p { font-size: 13.5px; color: var(--ink-2); }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--ink-2); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; border-top: 0; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+.lvl { font: 600 15px var(--f-head); }
+.ref { display: inline-block; font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; margin-left: 4px; }
+.what small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.bar { display: grid; grid-template-columns: 1fr 1fr; width: 130px; height: 10px; margin: 4px 0 2px auto; }
+.bar i { display: block; height: 10px; border-radius: 2px; }
+.bar .l { display: flex; justify-content: flex-end; border-right: 1px solid var(--ink-2); }
+.bar .r { display: flex; justify-content: flex-start; }
+.good { background: var(--accent); } .badc { background: var(--bad); }
+.val { font-weight: 600; }
+.sub2 { display: block; color: var(--muted); font-size: 11.5px; }
+.note { font-size: 13px; color: var(--ink-2); background: var(--accent-soft); border-radius: 8px; padding: 10px 12px; }
+
+/* Glossário */
+.gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.term { display: grid; gap: 6px; }
+.term h3 { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.term h3 code { color: var(--accent); font-weight: 500; }
+.term p { font-size: 14px; color: var(--ink-2); }
+.term .eg { font-size: 13px; color: var(--ink); border-left: 2px solid var(--line); padding-left: 10px; }
+
+/* Resultados */
+.chart svg { width: 100%; height: auto; display: block; }
+.chart text { fill: var(--ink-2); font: 12px var(--f-body); }
+.chart .nm { fill: var(--ink); font-size: 12.5px; }
+.chart .grid { stroke: var(--line); }
+.chart .refl { stroke: var(--ink-2); stroke-dasharray: 4 3; }
+#tip { position: fixed; pointer-events: none; z-index: 20; background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 6px 20px rgba(0,0,0,.14); max-width: 300px; }
+.cards3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.take { display: grid; gap: 6px; }
+.take b { font: 600 16px var(--f-head); }
+.take p { font-size: 14px; color: var(--ink-2); }
+ul.files { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+ul.files li { display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: 12px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 14px; }
+ul.files li code { color: var(--accent); word-break: break-all; }
+@media (max-width: 640px) {
+  .ex-row { grid-template-columns: 1fr; gap: 6px; }
+  ul.files li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: no-preference) { nav.toc a { transition: color .15s, border-color .15s; } }
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">ED4AC · consenso entre discretizadores · v2 (com o CADD), 28/11/2026</span>
+  <h1>Mapa do ED4AC</h1>
+  <p class="lead">O que cada regra do ensemble faz, como foi testada e o que as métricas querem dizer. Cada configuração combinou as cinco regras (S, T, A, C e R), gerou uma discretização por consenso e passou pelo mesmo classificador associativo (CBA) que os 31 discretizadores da KEEL.</p>
+  <div class="facts">
+    <div class="fact"><b>150</b><span>configurações (126 distintas): 144 da grade completa e 6 de grupos</span></div>
+    <div class="fact"><b>24 × 10</b><span>bases × folds estratificados, os mesmos dos discretizadores individuais</span></div>
+    <div class="fact"><b>0,7268</b><span>F1 sem viés da melhor estratégia (S1 ajustada), contra 0,7121 do Khiops</span></div>
+    <div class="fact"><b>−20%</b><span>regras na média das bases, mas a redução é pequena quando medida base a base</span></div>
+  </div>
+  <nav class="toc" aria-label="Seções">
+    <a href="#fluxo">O caminho</a><a href="#exemplo">As regras num exemplo</a><a href="#laboratorio">Laboratório: mude as regras</a><a href="#fatores">O impacto de cada nível</a>
+    <a href="#metricas">Como ler as métricas</a><a href="#resultados">Resultados</a><a href="#arquivos">Onde está cada coisa</a>
+  </nav>
+</header>
+
+<section id="fluxo">
+  <div class="sec-head"><span class="eyebrow">1 · O caminho</span><h2>De 31 discretizadores a uma configuração avaliada</h2>
+  <p class="muted">As etapas em azul são as cinco regras do ED4AC (Cap. 4). Toda configuração passa por todas, em ordem.</p></div>
+  <div class="flow">
+    <div class="step base"><span class="k">KEEL</span><h3>Discretizadores</h3><p>31 métodos geram pontos de corte em cada fold. Validados bit a bit contra o código da KEEL.</p><span class="where">marca-datasets · via_keel</span></div>
+    <div class="step base"><span class="k">10</span><h3>Grupos</h3><p>Agrupamento pelo F1 (Pearson, (1−r)/2, ligação completa, corte 0,025).</p><span class="where">agrupados_f1.json</span></div>
+    <div class="step"><span class="k">S</span><h3>Seleção</h3><p>Quais discretizadores votam no consenso (q métodos).</p><span class="where">Seç. 4.1.1</span></div>
+    <div class="step"><span class="k">T</span><h3>Tolerância</h3><p>Junta cortes próximos num mesmo grupo de cortes.</p><span class="where">Eq. 4.2</span></div>
+    <div class="step"><span class="k">A</span><h3>Apoio</h3><p>Descarta grupos de cortes com poucos métodos.</p><span class="where">Eq. 4.3</span></div>
+    <div class="step"><span class="k">C</span><h3>Consenso</h3><p>Calcula um corte por grupo (média ou mediana).</p><span class="where">Eqs. 4.4–4.5</span></div>
+    <div class="step"><span class="k">R</span><h3>Refinamento</h3><p>Funde intervalos com poucas instâncias.</p><span class="where">Eqs. 4.6–4.8</span></div>
+    <div class="step base"><span class="k">CBA</span><h3>Classificador</h3><p>MarcaApriori (até 10 mil regras), CBARank, M1Prune → F1 e número de regras.</p><span class="where">cba_marca_apriori_10k</span></div>
+  </div>
+</section>
+
+<section id="exemplo">
+  <div class="sec-head"><span class="eyebrow">2 · As regras num exemplo</span><h2>O exemplo da Seç. 4.2, passo a passo</h2>
+  <p class="muted">Três discretizadores propõem cortes para o mesmo atributo, de domínio [0, 100]. Configuração T2 · A2 · C2 · R1, com 100 instâncias de treino.</p></div>
+  <div class="panel">
+    <div class="legend"><span><i class="dot" style="background:var(--mx)"></i>X = {20, 50, 80}</span><span><i class="dot" style="background:var(--my)"></i>Y = {22, 49, 79}</span><span><i class="dot" style="background:var(--mz)"></i>Z = {21, 23, 52, 95}</span></div>
+    <div class="ex" id="ex"></div>
+  </div>
+</section>
+
+<section id="laboratorio">
+  <div class="sec-head"><span class="eyebrow">2b · Laboratório</span><h2>Mude as regras e veja o que acontece</h2>
+  <p class="muted">Um atributo com domínio [0, 100], <b>5 discretizadores</b> (q = 5) e <b>59 instâncias de treino</b> de 3 classes (a, b, c). Os cortes foram escolhidos para que cada regra faça diferença:</p>
+  <ul class="muted" style="margin:0;padding-left:20px;font-size:14px;max-width:72ch">
+    <li>cortes em que todos os métodos concordam, perto de 20, 50 e 80;</li>
+    <li>cortes de um só método: 29 e 95 não separam classes, mas 64 separa c de b;</li>
+    <li>um aglomerado mais espalhado, de 77 a 83, que só a tolerância maior junta;</li>
+    <li>a instância 21 (classe a) fica de um lado ou do outro do corte perto de 20, conforme o consenso.</li>
+  </ul>
+  <p class="muted">O cálculo é o mesmo dos notebooks.</p></div>
+  <div class="panel lab">
+    <div class="controls" id="lab-ctrl"></div>
+    <div class="lab-sum" id="lab-sum"></div>
+    <div class="ex" id="lab-steps"></div>
+  </div>
+  <div class="panel">
+    <h3 style="margin-bottom:4px">As 36 combinações de T, A, C e R neste exemplo</h3>
+    <p class="muted" style="font-size:13.5px;margin-bottom:10px">Clique numa linha para vê-la acima. "Igual a" indica combinações que dão exatamente os mesmos cortes, que é o que acontece com as configurações equivalentes da grade. A entropia ponderada mede a mistura de classes dentro dos intervalos: quanto menor, mais puros.</p>
+    <div class="tbl"><table id="lab-tab"></table></div>
+  </div>
+</section>
+
+<section id="fatores">
+  <div class="sec-head"><span class="eyebrow">3 · O impacto de cada nível</span><h2>O que cada regra faz e quanto ela pesa</h2>
+  <p class="muted">Medido nas 144 configurações da grade completa. Cada linha compara configurações que só diferem naquele fator (as outras regras iguais), base a base, contra o nível de referência, que é o da configuração padrão.</p></div>
+  <p class="note">Barras azuis são favoráveis: F1 maior ou menos regras. Barras laranja são desfavoráveis. "Melhora/piora" conta em quantas das 24 bases a troca aumentou ou reduziu o F1; "menos regras" conta as bases em que o modelo ficou menor.</p>
+  <div class="factors" id="factors"></div>
+</section>
+
+<section id="metricas">
+  <div class="sec-head"><span class="eyebrow">4 · Como ler as métricas</span><h2>O que cada número das tabelas significa</h2></div>
+  <div class="gloss" id="gloss"></div>
+</section>
+
+<section id="resultados">
+  <div class="sec-head"><span class="eyebrow">5 · Resultados</span><h2>O que a grade mostrou</h2>
+  <p class="muted">F1 sem viés: a configuração de cada base foi escolhida olhando só as outras 23 (deixa-uma-base-de-fora). A linha tracejada marca o Khiops, o melhor discretizador individual.</p></div>
+  <div class="panel chart"><div id="lobo"></div></div>
+  <div class="panel"><h3 style="margin-bottom:8px">Melhores configurações (escolhidas nas 24 bases, portanto otimistas)</h3>
+    <div class="tbl"><table id="best"></table></div></div>
+  <div class="cards3">
+    <div class="panel take"><b>Poucos métodos diversos funcionam melhor</b><p>S1 (o melhor de cada grupo) e S2 (os melhores de 3 grupos) superam S0 (todos os 21). Com o CADD, S1 passou a ser a melhor estratégia e a escolha mais estável.</p></div>
+    <div class="panel take"><b>Agrupar cortes de mais custa F1</b><p>T3 e A2 reduzem bastante o modelo (−29% e −23% de regras), mas perdem F1 na maioria das bases. T1 ou T2 com A0 ou A1 equilibram melhor.</p></div>
+    <div class="panel take"><b>O refinamento ajuda pouco, nas duas medidas</b><p>R1 aumenta levemente o F1 (+0,003) e reduz as regras (−7%). Média ou mediana (C) não fazem diferença.</p></div>
+    <div class="panel take"><b>Ganhos consistentes, mas não significativos</b><p>Com 24 bases, nenhuma diferença contra o Khiops passou no teste de Holm. A direção é favorável na maioria das bases, e a redução de regras vem sobretudo das bases grandes.</p></div>
+  </div>
+</section>
+
+<section id="arquivos">
+  <div class="sec-head"><span class="eyebrow">6 · Onde está cada coisa</span><h2>Arquivos em <code>experimentos_ed4ac</code></h2></div>
+  <div class="panel"><ul class="files">
+    <li><code>01_grade_ensembles.ipynb</code><span>Gera as 150 configurações, valida contra o código original (0 divergências em 17.856 casos) e roda o CBA.</span></li>
+    <li><code>02_avaliacao_grade.ipynb</code><span>Efeito de cada fator, interações, fronteira de Pareto, Friedman/Nemenyi e fase 1 (grupos).</span></li>
+    <li><code>03_selecao_sem_vies.ipynb</code><span>Escolha da configuração deixando uma base de fora (F1 sem viés).</span></li>
+    <li><code>legenda.py</code><span>Traduz <code>ens_S2_T1_A0_C2_R1</code> no que cada parte significa. Usado por todos os notebooks e pelo painel.</span></li>
+    <li><code>painel.py</code><span>Painel ao vivo das rodadas, com a seção "Impacto de cada regra" (http://127.0.0.1:8765).</span></li>
+    <li><code>resultados/configuracoes.csv</code><span>Manifesto: uma linha por configuração, com as descrições e as equivalências.</span></li>
+    <li><code>resultados/avaliacao/</code><span>Tabelas (.csv) e gráficos (.png) dos notebooks 02 e 03.</span></li>
+    <li><code>resultados_v1_sem_cadd/</code><span>A versão anterior, sem o CADD, para comparação.</span></li>
+  </ul></div>
+</section>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const PT = (v, d = 4) => v == null ? "—" : v.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const SG = (v, d = 4) => v == null ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + PT(Math.abs(v), d);
+const tip = document.getElementById("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.hidden = false;
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - 310) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+function hideTip() { tip.hidden = true; }
+
+/* ---------- 2. Exemplo da Seç. 4.2 ---------- */
+const X = [20, 50, 80], Y = [22, 49, 79], Z = [21, 23, 52, 95];
+const COR = { X: "var(--mx)", Y: "var(--my)", Z: "var(--mz)" };
+const W = 720, x = v => 30 + v * 6.6;
+function eixo(y) { let s = `<line x1="${x(0)}" x2="${x(100)}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1.5"/>`;
+  for (const t of [0, 20, 40, 60, 80, 100]) s += `<line x1="${x(t)}" x2="${x(t)}" y1="${y}" y2="${y + 5}" stroke="var(--muted)"/><text x="${x(t)}" y="${y + 18}" text-anchor="middle" font-size="11" fill="var(--muted)">${t}</text>`;
+  return s; }
+const grupos = [ { g: "G1", pts: [["X",20],["Z",21],["Y",22],["Z",23]], apoio: "3/3" }, { g: "G2", pts: [["Y",49],["X",50],["Z",52]], apoio: "3/3" },
+  { g: "G3", pts: [["Y",79],["X",80]], apoio: "2/3" }, { g: "G4", pts: [["Z",95]], apoio: "1/3" } ];
+function svg(h, body) { return `<svg viewBox="0 0 ${W} ${h}" role="img">${body}</svg>`; }
+const linhas = [];
+{ let b = ""; [["X", X, 14], ["Y", Y, 34], ["Z", Z, 54]].forEach(([m, vs, y]) => {
+    b += `<text x="0" y="${y + 4}" font-size="12" fill="var(--ink-2)">${m}</text>`;
+    vs.forEach(v => b += `<circle cx="${x(v)}" cy="${y}" r="5.5" fill="${COR[m]}" stroke="var(--surface)" stroke-width="1.5"/><text x="${x(v)}" y="${y - 9}" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">${v}</text>`); });
+  linhas.push(["Cortes propostos", "Cada método propõe os seus cortes. São 10 cortes no total.", svg(92, b + eixo(68))]); }
+function grp(y, opts = {}) { let b = "";
+  grupos.forEach(G => { const vs = G.pts.map(p => p[1]); const a = x(Math.min(...vs)) - 9, z = x(Math.max(...vs)) + 9;
+    const off = opts.drop && G.g === "G4";
+    b += `<rect x="${a}" y="${y - 13}" width="${z - a}" height="26" rx="13" fill="none" stroke="${off ? "var(--drop)" : "var(--accent)"}" stroke-width="1.5" ${off ? 'stroke-dasharray="4 3"' : ""}/>`;
+    G.pts.forEach(([m, v], i) => b += `<circle cx="${x(v)}" cy="${y}" r="5" fill="${off ? "var(--drop)" : COR[m]}"/>`);
+    b += `<text x="${(a + z) / 2}" y="${y - 19}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${off ? "var(--muted)" : "var(--ink)"}">${G.g}${opts.apoio ? " · " + G.apoio + (off ? " ✕" : " ✓") : ""}</text>`; });
+  return b; }
+linhas.push(["T2 · tolerância 5%", "Percorrendo em ordem, um corte entra no grupo se estiver a até 5 da mediana do grupo. Senão, abre um grupo novo.", svg(70, grp(36) + eixo(50))]);
+linhas.push(["A2 · apoio ≥ 50%", "Um grupo vale se ao menos 2 dos 3 métodos (50% de q = 3) tiverem corte nele. O G4, só do Z (33%), é descartado.", svg(70, grp(36, { apoio: 1, drop: 1 }) + eixo(50))]);
+{ let b = ""; [[22, "mediana(20; 22; 22)", "G1: Z usa mediana(21, 23) = 22"], [50, "mediana(49; 50; 52)", "G2"], [79.5, "mediana(79; 80)", "G3"]].forEach(([c, t]) => {
+    b += `<line x1="${x(c)}" x2="${x(c)}" y1="14" y2="52" stroke="var(--accent)" stroke-width="2.5"/><text x="${x(c)}" y="10" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${PT(c, c % 1 ? 1 : 0)}</text><text x="${x(c) + 6}" y="40" font-size="10.5" fill="var(--muted)">${t}</text>`; });
+  linhas.push(["C2 · consenso pela mediana", "Primeiro a mediana dentro de cada método, depois entre os métodos. Sai um corte por grupo.", svg(80, b + eixo(56))]); }
+{ let b = ""; const cs = [22, 50, 79.5];
+  b += `<rect x="${x(22)}" y="20" width="${x(50) - x(22)}" height="22" fill="var(--bad-soft)" stroke="var(--bad)" stroke-dasharray="4 3"/>`;
+  b += `<text x="${(x(22) + x(50)) / 2}" y="35" text-anchor="middle" font-size="11" fill="var(--ink)">I₂: só 4 instâncias</text>`;
+  cs.forEach(c => b += `<line x1="${x(c)}" x2="${x(c)}" y1="14" y2="52" stroke="${c === 50 ? "var(--drop)" : "var(--accent)"}" stroke-width="2.5" ${c === 50 ? 'stroke-dasharray="3 3"' : ""}/><text x="${x(c)}" y="10" text-anchor="middle" font-size="12" font-weight="600" fill="${c === 50 ? "var(--muted)" : "var(--ink)"}">${c === 50 ? "50 ✕" : PT(c, c % 1 ? 1 : 0)}</text>`);
+  linhas.push(["R1 · refinamento (ρ = 5%)", "Com 100 instâncias, um intervalo precisa de ao menos 5. O I₂ tem 4 e se funde ao vizinho de menor entropia da união (I₃: 0,575 contra 0,787). O corte 50 sai. Resultado: {22; 79,5}.", svg(80, b + eixo(56))]); }
+document.getElementById("ex").innerHTML = linhas.map(([t, d, s]) => `<div class="ex-row"><div class="lbl"><b>${t}</b><span>${d}</span></div><div>${s}</div></div>`).join("");
+
+/* ---------- 2b. Laboratório: mesmo algoritmo dos notebooks (01_grade_ensembles, seção 2) ---------- */
+(function () {
+  const MET = { M1: [18, 48, 81], M2: [20, 50, 79], M3: [22, 29, 51, 77], M4: [19, 49, 64, 83, 95], M5: [24, 51, 80] };
+  const NOMES = Object.keys(MET), Q = NOMES.length;
+  const INST = [
+    ...[0, 3, 5, 7, 9, 11, 12, 14, 15, 16, 17, 19, 21].map(v => [v, "a"]),
+    ...[22, 23, 26, 28, 30, 31, 33, 35, 36, 37, 39, 40, 41, 43, 44, 45, 46, 48].map(v => [v, "b"]),
+    ...[53, 54, 55, 56, 57, 58, 59, 60, 61, 62].map(v => [v, "c"]),
+    ...[65, 67, 69, 71, 73, 75].map(v => [v, "b"]),
+    ...[78].map(v => [v, "c"]),
+    ...[82, 84, 85, 86, 87, 88, 90, 92, 93, 96, 100].map(v => [v, "a"]),
+  ];
+  const VAL = INST.map(i => i[0]), CLS = INST.map(i => i[1]), N = VAL.length;
+  const MIN = Math.min(...VAL), MAX = Math.max(...VAL);
+  const OPT = { T: { T1: 0.025, T2: 0.05, T3: 0.10 }, A: { A0: null, A1: 0.25, A2: 0.5 }, C: { C1: "mean", C2: "median" }, R: { R0: null, R1: 0.05 } };
+  const ROT = { T: { T1: "2,5%", T2: "5%", T3: "10%" }, A: { A0: "sem mínimo", A1: "≥ 25%", A2: "≥ 50%" },
+    C: { C1: "média", C2: "mediana" }, R: { R0: "sem", R1: "ρ = 5%" } };
+  const DET = { T: { T1: "até 2,5 da mediana", T2: "até 5 da mediana", T3: "até 10 da mediana" },
+    A: { A0: "1 de 5 basta", A1: "2 de 5 métodos", A2: "3 de 5 métodos" },
+    C: { C1: "desloca com extremos", C2: "resiste a extremos" }, R: { R0: "cortes ficam", R1: `funde intervalos < ${PT(0.05 * N, 2)} inst.` } };
+  const NOMEF = { T: "T · tolerância", A: "A · apoio mínimo", C: "C · consenso", R: "R · refinamento" };
+  const PADRAO = { T: "T2", A: "A0", C: "C2", R: "R0" };
+  const sel = { ...PADRAO };
+  const med = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+  const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+  const fmt = v => PT(v, Math.abs(v - Math.round(v)) < 1e-9 ? 0 : (Math.abs(v * 10 - Math.round(v * 10)) < 1e-9 ? 1 : 2));
+
+  function agrupar(tol) {
+    const pts = []; NOMES.forEach(m => MET[m].forEach(v => pts.push({ v, m })));
+    const ord = pts.map((p, i) => ({ ...p, i })).sort((a, b) => a.v - b.v || a.i - b.i);
+    const gs = []; let cur = null;
+    for (const p of ord) {
+      const n = (p.v - MIN) / (MAX - MIN);
+      if (cur && Math.abs(n - med(cur.map(q => q.n))) <= tol) { cur.push({ ...p, n }); continue; }
+      cur = [{ ...p, n }]; gs.push(cur);
+    }
+    return gs;
+  }
+  function ent(cl) {
+    if (!cl.length) return 0; const c = {}; cl.forEach(x => c[x] = (c[x] || 0) + 1);
+    return Math.max(0, -Object.values(c).reduce((s, k) => { const p = k / cl.length; return s + p * Math.log2(p); }, 0));
+  }
+  const intervalo = (cuts, v) => cuts.filter(c => c <= v).length;     // searchsorted(..., side="right")
+  function rodar(T, A, C, R) {
+    const ap = OPT.A[A], f = OPT.C[C] === "mean" ? mean : med;
+    const info = agrupar(OPT.T[T]).map((g, k) => {
+      const ms = [...new Set(g.map(p => p.m))], ok = ap == null || ms.length / Q >= ap;
+      const por = {}; g.forEach(p => (por[p.m] = por[p.m] || []).push(p.v));
+      const n1 = Object.entries(por).map(([m, vs]) => [m, vs, vs.length === 1 ? vs[0] : f(vs)]);
+      return { k: k + 1, g, ms, ok, n1, rep: f(n1.map(x => x[2])) };
+    });
+    let cuts = info.filter(i => i.ok).map(i => i.rep).sort((a, b) => a - b);
+    const antes = [...cuts], fusoes = [];
+    if (OPT.R[R] != null) {
+      const minimo = OPT.R[R] * N;
+      while (cuts.length) {
+        const it = VAL.map(v => intervalo(cuts, v)), cnt = Array(cuts.length + 1).fill(0);
+        it.forEach(i => cnt[i]++);
+        let i = 0; cnt.forEach((c, j) => { if (c < cnt[i]) i = j; });
+        if (cnt[i] >= minimo) break;
+        const viz = [i - 1, i + 1].filter(j => j >= 0 && j < cnt.length);
+        const e = j => ent(CLS.filter((_, t) => it[t] === i || it[t] === j));
+        let v = viz[0]; viz.forEach(j => { if (e(j) < e(v)) v = j; });
+        fusoes.push({ n: cnt[i], rem: cuts[Math.min(i, v)], lado: v < i ? "esquerda" : "direita", ents: viz.map(j => [j < i ? "esquerda" : "direita", e(j)]) });
+        cuts.splice(Math.min(i, v), 1);
+      }
+    }
+    const it = VAL.map(v => intervalo(cuts, v));
+    const ints = Array.from({ length: cuts.length + 1 }, (_, j) => {
+      const cl = CLS.filter((_, t) => it[t] === j);
+      return { n: cl.length, a: cl.filter(c => c === "a").length, b: cl.filter(c => c === "b").length, c: cl.filter(c => c === "c").length, e: ent(cl) };
+    });
+    return { info, antes, cuts, fusoes, ints, H: ints.reduce((s, x) => s + x.n * x.e, 0) / N };
+  }
+
+  const W = 720, xs = v => 40 + v * 6.4;
+  const svgL = (h, b) => `<svg viewBox="0 0 ${W} ${h}" role="img">${b}</svg>`;
+  function eixoL(y) {
+    let s = `<line x1="${xs(0)}" x2="${xs(100)}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1.5"/>`;
+    for (let t = 0; t <= 100; t += 10) s += `<line x1="${xs(t)}" x2="${xs(t)}" y1="${y}" y2="${y + 4}" stroke="var(--muted)"/><text x="${xs(t)}" y="${y + 16}" text-anchor="middle" font-size="10.5" fill="var(--muted)">${t}</text>`;
+    return s;
+  }
+  function rotulos(vals, y, cor = "var(--ink)") {   // alterna alturas para não sobrepor
+    let s = "", ult = -99, nivel = 0;
+    vals.forEach(v => { nivel = xs(v) - ult < 30 ? 1 - nivel : 0; ult = xs(v);
+      s += `<text x="${xs(v)}" y="${y - nivel * 13}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${cor}">${fmt(v)}</text>`; });
+    return s;
+  }
+  function brackets(info, y, comApoio) {
+    let b = "";
+    info.forEach(G => {
+      const vs = G.g.map(p => p.v), a = xs(Math.min(...vs)) - 7, z = xs(Math.max(...vs)) + 7, off = comApoio && !G.ok;
+      b += `<rect x="${a}" y="${y - 10}" width="${z - a}" height="20" rx="10" fill="${off ? "none" : "var(--accent-soft)"}" stroke="${off ? "var(--drop)" : "var(--accent)"}" stroke-width="1.4" ${off ? 'stroke-dasharray="4 3"' : ""}/>`;
+      G.g.forEach(p => b += `<circle cx="${xs(p.v)}" cy="${y}" r="3.6" fill="${off ? "var(--drop)" : "var(--ink)"}"><title>${p.m}: ${p.v}</title></circle>`);
+      b += `<text x="${(a + z) / 2}" y="${y - 15}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${off ? "var(--muted)" : "var(--ink)"}">G${G.k}${comApoio ? ` ${G.ms.length}/5${G.ok ? "" : " ✕"}` : ""}</text>`;
+    });
+    return b;
+  }
+
+  function render() {
+    const r = rodar(sel.T, sel.A, sel.C, sel.R), pad = rodar(PADRAO.T, PADRAO.A, PADRAO.C, PADRAO.R);
+    const nome = `${sel.T}_${sel.A}_${sel.C}_${sel.R}`;
+    // controles
+    document.getElementById("lab-ctrl").innerHTML = ["T", "A", "C", "R"].map(f => `<div class="ctrl"><span class="t">${NOMEF[f]}</span><div class="seg" role="group" aria-label="${NOMEF[f]}">${
+      Object.keys(OPT[f]).map(n => `<button type="button" id="lab-${n}" data-f="${f}" data-n="${n}" aria-pressed="${sel[f] === n}">${n} · ${ROT[f][n]}<small>${DET[f][n]}</small></button>`).join("")}</div></div>`).join("");
+    document.querySelectorAll("#lab-ctrl button").forEach(b => b.onclick = () => { sel[b.dataset.f] = b.dataset.n; render(); });
+    // resumo
+    const validos = r.info.filter(i => i.ok).length, menor = Math.min(...r.ints.map(i => i.n));
+    document.getElementById("lab-sum").innerHTML = `
+      <div class="cfg"><b>${nome}</b><span>configuração (padrão: T2_A0_C2_R0)</span></div>
+      <div><b>${r.info.length} → ${validos}</b><span>grupos formados → válidos após o apoio</span></div>
+      <div><b>${r.cuts.length}</b><span>cortes finais (padrão: ${pad.cuts.length})</span></div>
+      <div><b>${r.ints.length}</b><span>intervalos; o menor tem ${menor} instância${menor === 1 ? "" : "s"}</span></div>
+      <div><b>${PT(r.H, 3)}</b><span>entropia ponderada (padrão: ${PT(pad.H, 3)})</span></div>`;
+    // etapas
+    const passos = [];
+    { let b = ""; NOMES.forEach((m, k) => { const y = 12 + k * 17;
+        b += `<text x="0" y="${y + 4}" font-size="11.5" fill="var(--ink-2)">${m}</text>`;
+        MET[m].forEach(v => b += `<circle cx="${xs(v)}" cy="${y}" r="4.5" fill="var(--ink)"><title>${m}: ${v}</title></circle>`); });
+      passos.push(["Cortes propostos", `${NOMES.map(m => `${m}: ${MET[m].join(", ")}`).join(" · ")}. São 18 cortes.`, svgL(118, b + eixoL(98))]); }
+    passos.push([`${sel.T} · agrupamento`, `Em ordem, um corte entra no grupo se estiver a até ${PT(OPT.T[sel.T] * 100, 1)} da mediana do grupo; senão, abre um grupo novo. Formaram-se ${r.info.length} grupos.`,
+      svgL(62, brackets(r.info, 30, false) + eixoL(44))]);
+    const desc = r.info.filter(i => !i.ok);
+    passos.push([`${sel.A} · apoio`, sel.A === "A0" ? "Sem apoio mínimo: todos os grupos valem, inclusive os de um só método." :
+      `Um grupo vale se tiver cortes de ao menos ${Math.ceil(OPT.A[sel.A] * Q)} dos 5 métodos. Descartados: ${desc.length ? desc.map(i => `G${i.k} (${i.ms.length}/5)`).join(", ") : "nenhum"}.`,
+      svgL(62, brackets(r.info, 30, true) + eixoL(44))]);
+    { let b = ""; r.antes.forEach(c => b += `<line x1="${xs(c)}" x2="${xs(c)}" y1="30" y2="54" stroke="var(--accent)" stroke-width="2.4"/>`);
+      const contas = r.info.filter(i => i.ok).map(i => `G${i.k}: ${sel.C === "C1" ? "média" : "mediana"}(${i.n1.map(([m, vs, v]) => vs.length > 1 ? `${m} ${fmt(v)}` : fmt(v)).join("; ")}) = <b>${fmt(i.rep)}</b>`);
+      passos.push([`${sel.C} · consenso`, contas.join(" · "), svgL(78, b + rotulos(r.antes, 24) + eixoL(58))]); }
+    { let b = ""; const it = VAL.map(v => intervalo(r.antes, v)), lim = [0, ...r.antes, 100];
+      const cnt = Array(r.antes.length + 1).fill(0); it.forEach(i => cnt[i]++);
+      cnt.forEach((c, j) => { const a = xs(lim[j]), z = xs(lim[j + 1]), peq = OPT.R.R1 * N > c;
+        b += `<rect x="${a}" y="18" width="${Math.max(0, z - a)}" height="22" fill="${peq ? "var(--bad-soft)" : "transparent"}" stroke="${peq ? "var(--bad)" : "none"}" stroke-dasharray="3 3"/>
+              <text x="${(a + z) / 2}" y="33" text-anchor="middle" font-size="10.5" fill="${peq ? "var(--ink)" : "var(--muted)"}">${c}</text>`; });
+      r.antes.forEach(c => { const sai = !r.cuts.includes(c);
+        b += `<line x1="${xs(c)}" x2="${xs(c)}" y1="12" y2="46" stroke="${sai ? "var(--drop)" : "var(--accent)"}" stroke-width="2.4" ${sai ? 'stroke-dasharray="3 3"' : ""}/>`;
+        if (sai) b += `<text x="${xs(c)}" y="9" text-anchor="middle" font-size="11" fill="var(--bad)">✕</text>`; });
+      const txt = sel.R === "R0" ? `Sem refinamento: os cortes ficam como estão. Os números são as instâncias de treino por intervalo; os destacados têm menos de ${PT(0.05 * N, 2)} (5% de ${N}) e seriam fundidos com R1.`
+        : (r.fusoes.length ? r.fusoes.map(fu => `Intervalo com ${fu.n} instância${fu.n === 1 ? "" : "s"} fundido à ${fu.lado} (entropia da união: ${fu.ents.map(([l, e]) => `${l} ${PT(e, 3)}`).join(", ")}): sai o corte ${fmt(fu.rem)}.`).join(" ")
+          : `Todos os intervalos já têm ao menos ${PT(0.05 * N, 2)} instâncias (5% de ${N}): nada a fundir.`);
+      passos.push([`${sel.R} · refinamento`, txt, svgL(70, b + eixoL(50))]); }
+    { let b = ""; const lin = {};
+      INST.forEach(([v, c]) => { const k = `${v}`; lin[k] = (lin[k] || 0) + 1; b += `<circle class="cls-${c}" cx="${xs(v)}" cy="${48 - (lin[k] - 1) * 7}" r="3.4"><title>${v} · classe ${c}</title></circle>`; });
+      pad.cuts.forEach(c => b += `<line x1="${xs(c)}" x2="${xs(c)}" y1="18" y2="58" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="2 3"/>`);
+      r.cuts.forEach(c => b += `<line x1="${xs(c)}" x2="${xs(c)}" y1="14" y2="58" stroke="var(--ink)" stroke-width="2.4"/>`);
+      const lim = [MIN, ...r.cuts, MAX];
+      const comp = r.ints.map((x, j) => `[${j === 0 ? "0" : fmt(lim[j])}, ${j === r.ints.length - 1 ? "100" : fmt(lim[j + 1])}): ${x.n} (a ${x.a} · b ${x.b} · c ${x.c})`).join(" · ");
+      passos.push(["Resultado", `Cortes finais: <b>${r.cuts.map(fmt).join("; ") || "nenhum"}</b>. Linhas pontilhadas = configuração padrão (${pad.cuts.map(fmt).join("; ")}). Pontos = instâncias de treino (azul = a, laranja = b, verde = c). Intervalos: ${comp}.`,
+        svgL(78, rotulos(r.cuts, 10) + b + eixoL(62))]); }
+    document.getElementById("lab-steps").innerHTML = passos.map(([t, d, s]) => `<div class="ex-row"><div class="lbl"><b>${t}</b><span>${d}</span></div><div>${s}</div></div>`).join("");
+    // tabela das 36 combinações
+    const linhasT = [], vistos = {};
+    for (const T of Object.keys(OPT.T)) for (const A of Object.keys(OPT.A)) for (const C of Object.keys(OPT.C)) for (const R of Object.keys(OPT.R)) {
+      const x = rodar(T, A, C, R), chave = x.cuts.map(c => c.toFixed(6)).join("|"), id = `${T}_${A}_${C}_${R}`;
+      const igual = vistos[chave]; if (!igual) vistos[chave] = id;
+      linhasT.push({ id, T, A, C, R, x, igual });
+    }
+    document.getElementById("lab-tab").innerHTML = `<thead><tr><th>Configuração</th><th>Cortes finais</th><th class="n">Intervalos</th><th class="n">Menor intervalo</th><th class="n">Entropia ponderada</th><th>Igual a</th></tr></thead><tbody>` +
+      linhasT.map(l => `<tr data-id="${l.id}" class="${l.id === nome ? "on" : ""}"><td><code>${l.id}</code>${l.id === "T2_A0_C2_R0" ? ' <span class="ref">padrão</span>' : ""}</td><td class="cuts">${l.x.cuts.map(fmt).join(" · ")}</td><td class="n">${l.x.ints.length}</td><td class="n">${Math.min(...l.x.ints.map(i => i.n))}</td><td class="n">${PT(l.x.H, 3)}</td><td>${l.igual ? `<code>${l.igual}</code>` : '<span class="muted">—</span>'}</td></tr>`).join("") + `</tbody>`;
+    document.querySelectorAll("#lab-tab tbody tr").forEach(tr => tr.onclick = () => {
+      const [T, A, C, R] = tr.dataset.id.split("_"); Object.assign(sel, { T, A, C, R }); render();
+      document.getElementById("laboratorio").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  }
+  render();
+})();
+
+/* ---------- 3. Impacto de cada nível (v2, 144 configurações) ---------- */
+const FAT = [
+  { k: "S", nome: "Seleção", ref: "S0", txt: "Quais discretizadores votam. Mais métodos trazem mais cortes candidatos e mais ruído; poucos métodos diversos tendem a um consenso mais limpo.",
+    niv: [["S0","todos os 21 métodos do agrupamento","q = 21, com o CADD",0.6992,null,null,null,137.9,null,null,5.11],
+          ["S1","o melhor de cada grupo","q = 10: Khiops, CACC, Modified Chi2, ChiMerge, MDLP, USD, Zeta, OneR, Extended Chi2, CADD",0.7038,0.0047,15,6,140.6,2.0,11,5.02],
+          ["S2","o melhor dos 3 primeiros grupos","q = 3: Khiops, CACC, Modified Chi2",0.7102,0.0111,14,5,148.9,8.0,3,4.92],
+          ["G1","membros do grupo 1","q = 3: FUSINTER, Khiops, MODL",0.7042,0.005,16,6,150.2,8.9,9,5.22]] },
+  { k: "T", nome: "Tolerância", ref: "T2", txt: "Largura do agrupamento dos cortes. Uma tolerância maior junta cortes mais distantes e gera menos cortes, intervalos e regras; o risco é apagar fronteiras úteis.",
+    niv: [["T1","tolerância 2,5%","até 0,025 da mediana do grupo (na faixa normalizada do atributo)",0.7129,0.0011,10,12,167.3,7.3,4,6.93],
+          ["T2","tolerância 5%","até 0,05 da mediana do grupo",0.7118,null,null,null,155.9,null,null,5.12],
+          ["T3","tolerância 10%","até 0,10 da mediana do grupo",0.6885,-0.0233,5,19,109.9,-29.5,24,3.16]] },
+  { k: "A", nome: "Apoio mínimo", ref: "A0", txt: "Quantos métodos precisam concordar para um grupo de cortes valer. Exigir mais descarta cortes com pouco consenso. Com q = 3, A1 é igual a A0.",
+    niv: [["A0","sem apoio mínimo","todo grupo vale, mesmo proposto por um único método",0.7077,null,null,null,158.1,null,null,6.66],
+          ["A1","apoio ≥ 25% dos métodos","S0: 6 de 21 · S1: 3 de 10 · S2/G1: 1 de 3",0.7085,0.0008,11,7,153.3,-3.0,20,5.56],
+          ["A2","apoio ≥ 50% dos métodos","S0: 11 de 21 · S1: 5 de 10 · S2/G1: 2 de 3",0.697,-0.0107,8,14,121.8,-23.0,23,2.99]] },
+  { k: "C", nome: "Consenso", ref: "C2", txt: "Como se calcula o corte final de cada grupo. A mediana resiste a cortes extremos; a média se desloca com eles. Muda a posição do corte, não a quantidade.",
+    niv: [["C1","consenso pela média","média dentro de cada método, depois entre os métodos",0.7043,-0.0001,7,8,144.2,-0.3,14,5.07],
+          ["C2","consenso pela mediana","mediana dentro de cada método, depois entre os métodos",0.7044,null,null,null,144.6,null,null,5.07]] },
+  { k: "R", nome: "Refinamento", ref: "R0", txt: "Pós-processamento que funde intervalos com poucas instâncias. Remove intervalos esparsos, que geram itens raros e regras frágeis.",
+    niv: [["R0","sem refinamento","os cortes do consenso ficam como estão",0.7029,null,null,null,149.8,null,null,6.04],
+          ["R1","refina intervalos < 5% do treino","funde ao vizinho de menor entropia, até todo intervalo ter ≥ 5%",0.7059,0.003,12,6,139.0,-7.3,16,4.10]] },
+];
+function bar(v, max, bomSePositivo) {
+  if (v == null) return "";
+  const w = Math.min(100, Math.abs(v) / max * 100), bom = bomSePositivo ? v > 0 : v < 0, c = Math.abs(v) < 1e-9 ? "" : (bom ? "good" : "badc");
+  const i = `<i class="${c}" style="width:${w}%"></i>`;
+  return `<div class="bar" aria-hidden="true"><span class="l">${v < 0 ? i : ""}</span><span class="r">${v > 0 ? i : ""}</span></div>`;
+}
+document.getElementById("factors").innerHTML = FAT.map(f => `<div class="panel">
+  <div class="fac-head"><span class="k">${f.k}</span><h3>${f.nome}</h3><p>${f.txt}</p></div>
+  <div class="tbl"><table><thead><tr><th>Nível</th><th>O que faz</th><th class="n">F1</th><th class="n">ΔF1 vs ${f.ref}</th><th class="n">Regras</th><th class="n">Δ regras</th><th class="n">Cortes/atrib.</th></tr></thead><tbody>
+  ${f.niv.map(([n, c, l, f1, d, mel, pio, reg, dr, menos, cor]) => `<tr>
+    <td><span class="lvl">${n}</span>${n === f.ref ? '<span class="ref">referência</span>' : ""}</td>
+    <td class="what">${c}<small>${l}</small></td>
+    <td class="n">${PT(f1)}</td>
+    <td class="n">${d == null ? '<span class="muted">—</span>' : `<span class="val">${Math.abs(d) < 5e-5 ? "≈ 0" : SG(d)}</span>${bar(d, 0.025, true)}<span class="sub2">melhora em ${mel}, piora em ${pio}</span>`}</td>
+    <td class="n">${PT(reg, 0)}</td>
+    <td class="n">${dr == null ? '<span class="muted">—</span>' : `<span class="val">${SG(dr, 1)}%</span>${bar(dr, 30, false)}<span class="sub2">menos regras em ${menos}/24</span>`}</td>
+    <td class="n">${PT(cor, 1)}</td></tr>`).join("")}</tbody></table></div></div>`).join("");
+
+/* ---------- 4. Glossário ---------- */
+const GL = [
+  ["F1-macro", "F1", "Média do F1 de cada classe, com o mesmo peso por classe. Por configuração: média dos 10 folds em cada base e depois das 24 bases.", "0,7268 em S1_T1_A1_C2_R1"],
+  ["Regras", "size", "Número de regras do modelo depois da poda (M1Prune). Mede o tamanho do modelo: menos regras, modelo mais compacto.", "168 regras, contra 211 do Khiops"],
+  ["Cortes por atributo", "Eq. 5.2", "Média de pontos de corte por atributo numérico. Intervalos = cortes + 1. Mede a granularidade da discretização.", "T3: 3,2 · T1: 6,9"],
+  ["q", "|E|", "Número de discretizadores no ensemble. É o denominador do apoio (Eq. 4.3).", "S0 = 21 · S1 = 10 · S2 = G1 = 3"],
+  ["Δ pareado", "vs referência", "Diferença calculada base a base entre configurações iguais em tudo, menos no fator comparado. Depois, a média das 24 bases (efeito principal).", "T3 − T2 = −0,023 de F1"],
+  ["Melhora / piora em", "V/E/D", "Em quantas das 24 bases a diferença foi a favor, empatou (|Δ| < 0,001) ou foi contra. Mostra se o efeito é consistente ou puxado por poucas bases.", "T3: melhora em 5, piora em 19"],
+  ["p de Holm", "Wilcoxon", "Teste pareado nas 24 bases, com correção de Holm para várias comparações. Abaixo de 0,05 indica diferença significativa.", "T3 × T2: p < 0,001"],
+  ["Friedman / Nemenyi", "CD", "Compara vários métodos de uma vez pelos ranks nas bases. A diferença crítica (CD) é o quanto os ranks médios precisam diferir para a diferença ser significativa.", "29 métodos: CD = 9,2"],
+  ["Rank médio", "1 = melhor", "Posição média nas bases, ordenando por F1. Menos sensível a bases com F1 muito alto ou muito baixo do que a média.", ""],
+  ["Fronteira de Pareto", "F1 × regras", "Alternativas que nenhuma outra supera ao mesmo tempo em F1 (mais alto) e em regras (menos).", "16 ensembles e 5 individuais"],
+  ["F1 sem viés", "deixa-uma-base-de-fora", "A configuração de cada base é escolhida olhando só as outras 23 e avaliada na base que ficou de fora. Estima o desempenho de escolher a configuração na prática.", "S1 ajustada: 0,7268"],
+  ["Otimismo", "com viés − sem viés", "Quanto escolher a melhor configuração olhando as próprias bases infla o resultado.", "Todas as 150: +0,026"],
+  ["Equivalente a", "hash dos cortes", "Configurações com os mesmos cortes em todas as bases e folds rodam uma vez só e herdam o resultado.", "S2_T1_A1_… = S2_T1_A0_…"],
+];
+document.getElementById("gloss").innerHTML = GL.map(([t, s, d, e]) => `<div class="panel term"><h3>${t} <code>${s}</code></h3><p>${d}</p>${e ? `<p class="eg">${e}</p>` : ""}</div>`).join("");
+
+/* ---------- 5. Gráfico: F1 sem viés por estratégia ---------- */
+const LOBO = [
+  ["ED4AC S1 ajustada", 0.7268, 168, "escolhe S1_T1_A1_C2_R1 nas 24 rodadas", "e"],
+  ["S1 padrão (fixa)", 0.7193, 180, "S1 · T2 · A0 · C2 · R0", "f"],
+  ["S2 padrão (fixa)", 0.7176, 173, "S2 · T2 · A0 · C2 · R0", "f"],
+  ["G1 padrão (fixa)", 0.7158, 170, "G1 · T2 · A0 · C2 · R0", "f"],
+  ["ED4AC S2 ajustada", 0.7132, 176, "3 configurações diferentes nas rodadas", "e"],
+  ["Khiops (fixo)", 0.7121, 211, "melhor discretizador individual nas 24 bases", "i"],
+  ["S0 padrão (fixa)", 0.7110, 177, "S0 · T2 · A0 · C2 · R0", "f"],
+  ["ED4AC G1 ajustada", 0.7043, 173, "2 configurações diferentes nas rodadas", "e"],
+  ["Individual escolhido sem viés", 0.7038, 209, "Khiops em 23 rodadas, FUSINTER em 1", "i"],
+  ["ED4AC S0 ajustada", 0.7023, 175, "3 configurações diferentes nas rodadas", "e"],
+  ["ED4AC, todas as 150", 0.7005, 163, "S1_T1_A1_C2_R1 vence 22 de 24 rodadas", "e"],
+];
+(function () {
+  const w = 760, rowH = 30, top = 26, left = 250, right = 70, h = top + LOBO.length * rowH + 20;
+  const lo = 0.695, hi = 0.73, sx = v => left + (v - lo) / (hi - lo) * (w - left - right);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="F1 sem viés por estratégia">`;
+  for (let t = 0.70; t <= 0.7301; t += 0.01) s += `<line class="grid" x1="${sx(t)}" x2="${sx(t)}" y1="${top - 8}" y2="${h - 18}"/><text x="${sx(t)}" y="${top - 12}" text-anchor="middle">${PT(t, 2)}</text>`;
+  s += `<line class="refl" x1="${sx(0.7121)}" x2="${sx(0.7121)}" y1="${top - 8}" y2="${h - 18}"/><text x="${sx(0.7121) + 4}" y="${h - 4}" font-size="11">Khiops 0,7121</text>`;
+  LOBO.forEach(([n, v, r, d, t], i) => { const y = top + i * rowH + 12, cor = t === "e" ? "var(--accent)" : t === "f" ? "var(--my)" : "var(--muted)";
+    s += `<g class="pt" data-i="${i}"><rect x="0" y="${y - 13}" width="${w}" height="${rowH}" fill="transparent"/>
+      <text class="nm" x="${left - 12}" y="${y + 4}" text-anchor="end">${n}</text>
+      <line x1="${sx(lo)}" x2="${sx(v)}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="2"/>
+      <circle cx="${sx(v)}" cy="${y}" r="7" fill="${cor}" stroke="var(--surface)" stroke-width="2"/>
+      <text x="${sx(v) + 12}" y="${y + 4}">${PT(v)}</text></g>`; });
+  s += `</svg>`;
+  const el = document.getElementById("lobo"); el.innerHTML = s +
+    `<div class="legend" style="margin-top:8px"><span><i class="dot" style="background:var(--accent)"></i>ensemble com configuração escolhida sem viés</span><span><i class="dot" style="background:var(--my)"></i>configuração padrão fixa</span><span><i class="dot" style="background:var(--muted)"></i>discretizador individual</span></div>`;
+  el.querySelectorAll(".pt").forEach(g => { const [n, v, r, d] = LOBO[+g.dataset.i];
+    g.addEventListener("mousemove", e => showTip(e, `<b>${n}</b><br>F1 sem viés ${PT(v)} · ${r} regras<br><span style="color:var(--muted)">${d}</span>`));
+    g.addEventListener("mouseleave", hideTip); });
+})();
+
+/* ---------- Melhores configurações ---------- */
+const BEST = [
+  ["ens_S1_T1_A1_C2_R1", "S1: o melhor de cada um dos 10 grupos", "2,5%", "≥ 25%", "mediana", "refina", 0.7268, 168, "+0,0147 · 13/3/8"],
+  ["ens_S2_T1_A0_C2_R1", "S2: Khiops, CACC, Modified Chi2", "2,5%", "sem mínimo", "mediana", "refina", 0.7246, 161, "+0,0125 · 18/0/6"],
+  ["ens_G1_T2_A0_C2_R1", "G1: FUSINTER, Khiops, MODL", "5%", "sem mínimo", "mediana", "refina", 0.7196, 159, "+0,0075 · 18/0/6"],
+  ["khiops", "discretizador individual (referência)", "", "", "", "", 0.7121, 211, ""],
+];
+document.getElementById("best").innerHTML = `<thead><tr><th>Configuração</th><th>S · seleção</th><th>T</th><th>A</th><th>C</th><th>R</th><th class="n">F1</th><th class="n">Regras</th><th class="n">× Khiops: ΔF1 · V/E/D</th></tr></thead><tbody>` +
+  BEST.map(([c, s, t, a, co, r, f1, reg, vk]) => `<tr><td><code>${c}</code></td><td>${s}</td><td>${t}</td><td>${a}</td><td>${co}</td><td>${r}</td><td class="n">${PT(f1)}</td><td class="n">${reg}</td><td class="n">${vk}</td></tr>`).join("") + `</tbody>`;
+</script>

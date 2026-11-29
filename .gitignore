@@ -1,0 +1,13 @@
+# Bancos e arquivos grandes, refeitos pelos notebooks (o cba_grade.db passa de 100 MB).
+# A conferência fold a fold usa resultados/grade_folds.csv, exportado do cba_grade.db.
+*.db
+*.db-shm
+*.db-wal
+resultados/cortes/
+resultados_v1_sem_cadd/
+
+# Python e Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
